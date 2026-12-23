@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+
+<title>音の出るピンポン</title>
+
+<style>
+
+body {
+    text-align: center;
+    background-color: lightyellow;
+}
+
+button {
+    background-color: red;
+    color: white;
+    font-size: 30px;
+    padding: 30px;
+    border-radius: 50%;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>音の出るピンポン</h1>
+
+<button onclick="makeSound()">
+PUSH!
+</button>
+
+<script>
+
+// 音を鳴らす
+function makeSound() {
+
+    let audio = new AudioContext();
+
+    let sound = audio.createOscillator();
+
+    sound.connect(audio.destination);
+
+    sound.frequency.value = 880;
+
+    sound.start();
+
+    sound.stop(audio.currentTime + 0.3);
+
+}
+
+</script>
+
+</body>
+</html>
